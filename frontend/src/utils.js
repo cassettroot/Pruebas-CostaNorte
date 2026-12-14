@@ -78,4 +78,6 @@ export const ACTION_LABELS = {
   'reporte.generado': 'Reporte generado',
   'reporte.consultado': 'Reporte consultado',
   'auditoria.correccion': 'Corrección de registro',
+  'bd.exportada': 'Base de datos exportada',
+  'bd.importada': 'Base de datos importada',
 }

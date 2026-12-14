@@ -7,6 +7,7 @@ use App\Http\Controllers\DevelopmentController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\Gestor\AuditLogController;
 use App\Http\Controllers\Gestor\ClientController;
+use App\Http\Controllers\Gestor\DatabaseController;
 use App\Http\Controllers\Gestor\DevelopmentController as GestorDevelopmentController;
 use App\Http\Controllers\Gestor\ExchangeRateController;
 use App\Http\Controllers\Gestor\PaymentController;
@@ -88,5 +89,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/reports', [ReportController::class, 'index']);
         Route::post('/reports/generate', [ReportController::class, 'generate']);
         Route::get('/reports/{id}', [ReportController::class, 'show'])->whereNumber('id');
+
+        // Base de datos: exportar e importar respaldos
+        Route::get('/database/summary', [DatabaseController::class, 'summary']);
+        Route::get('/database/export', [DatabaseController::class, 'export']);
+        Route::post('/database/import', [DatabaseController::class, 'import']);
     });
 });
