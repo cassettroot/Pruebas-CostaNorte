@@ -33,7 +33,9 @@ class ProjectResource extends JsonResource
             'editable' => $this->status->isEditable(),
             // RN26: con una cotizacion aceptada, la divisa acordada ya no cambia.
             'can_change_currency' => $this->status->allowsCurrencyChange()
-                && ! Quote::where('project_id', $this->id)->where('status', 'aceptada')->exists(),
+                && ! (array_key_exists('has_accepted_quote', $this->resource->getAttributes())
+                    ? (bool) $this->resource->getAttribute('has_accepted_quote')
+                    : Quote::where('project_id', $this->id)->where('status', 'aceptada')->exists()),
             'owner' => $this->whenLoaded('user', fn () => [
                 'id' => $this->user->id,
                 'name' => $this->user->name,
@@ -41,6 +43,7 @@ class ProjectResource extends JsonResource
             'technologies' => $this->whenLoaded('technologies', fn () => $this->technologies->map(fn ($t) => [
                 'id' => $t->id,
                 'name' => $t->name,
+                'category' => $t->category,
                 'is_suggested' => (bool) $t->pivot->is_suggested,
                 'justification' => $t->pivot->justification,
             ])->values()),

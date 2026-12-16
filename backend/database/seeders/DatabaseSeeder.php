@@ -56,5 +56,11 @@ class DatabaseSeeder extends Seeder
             ['name' => 'MariaDB', 'category' => 'bd',       'justification' => 'Base de datos relacional robusta y de codigo abierto.', 'created_at' => $now, 'updated_at' => $now],
             ['name' => 'Docker',  'category' => 'devops',   'justification' => 'Entornos reproducibles y despliegue simple.', 'created_at' => $now, 'updated_at' => $now],
         ]);
+
+        // Divisas adicionales sin tasa (RN24/RN27) y catalogo completo de tecnologias (RN06).
+        $this->call([
+            CurrencySeeder::class,
+            TechnologySeeder::class,
+        ]);
     }
 }

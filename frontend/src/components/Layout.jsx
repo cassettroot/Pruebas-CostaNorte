@@ -20,6 +20,7 @@ export default function Layout() {
           {user ? (
             <>
               <NavLink to={homeFor(user)}>{user.role === 'gestor' ? 'Gestión' : 'Mis proyectos'}</NavLink>
+              <span className="live-pill" title="Sincronización automática activa"><span className="live-dot" aria-hidden="true" />En vivo</span>
               <span className="who">{user.name}</span>
               <button className="btn ghost" onClick={handleLogout}>Cerrar sesión</button>
             </>

@@ -56,6 +56,7 @@ export const ACTION_LABELS = {
   'proyecto.divisa_cambiada': 'Cambio de divisa',
   'proyecto.cerrado_rechazado': 'Proyecto cerrado como rechazado',
   'proyecto.entregado': 'Proyecto entregado',
+  'entrega.rechazada': 'Entrega no aprobada / retenida',
   'proyecto.publicado': 'Proyecto publicado',
   'proyecto.despublicado': 'Proyecto despublicado',
   'proyecto.previsualizacion_registrada': 'Previsualización registrada',

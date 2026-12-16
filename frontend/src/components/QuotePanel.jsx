@@ -28,7 +28,6 @@ export default function QuotePanel({ project, isGestor, version, onChange }) {
   }, [project.id])
 
   useEffect(() => { load() }, [load, version])
-  useEffect(() => { setPreview(null) }, [base, extras])
 
   const run = async (fn, okText, after) => {
     setBusy(true)
@@ -85,8 +84,10 @@ export default function QuotePanel({ project, isGestor, version, onChange }) {
     run(() => api(`/gestor/projects/${project.id}/close-rejected`, { method: 'POST', body: {} }), 'Proyecto cerrado como rechazado.')
   }
 
-  const setExtra = (i, field) => (e) =>
+  const setExtra = (i, field) => (e) => {
+    setPreview(null)
     setExtras(extras.map((x, idx) => (idx === i ? { ...x, [field]: e.target.value } : x)))
+  }
 
   if (error) return <p className="error">{error}</p>
   if (!info) return <p className="note">Cargando cotización…</p>
@@ -160,23 +161,23 @@ export default function QuotePanel({ project, isGestor, version, onChange }) {
           <p className="hint">El precio base y los extras van en MXN; se convierten a {project.currency.code} con la tasa vigente y se suma el IVA de 16%.</p>
 
           <label>Precio base (MXN)
-            <input type="number" min="0" step="0.01" value={base} onChange={(e) => setBase(e.target.value)} />
+            <input type="number" step="0.01" value={base} onChange={(e) => { setBase(e.target.value); setPreview(null) }} />
           </label>
 
           {extras.map((x, i) => (
             <div className="extra-row" key={i}>
               <label>% extra
-                <input type="number" min="0" max="100" step="0.01" value={x.percent} onChange={setExtra(i, 'percent')} />
+                <input type="number" step="0.01" value={x.percent} onChange={setExtra(i, 'percent')} />
               </label>
               <label>Justificación
                 <input value={x.justification} onChange={setExtra(i, 'justification')} placeholder="¿Por qué se agrega este extra?" />
               </label>
               <button type="button" className="btn ghost small" style={{ marginTop: '1.7rem' }}
-                onClick={() => setExtras(extras.filter((_, idx) => idx !== i))}>Quitar</button>
+                onClick={() => { setPreview(null); setExtras(extras.filter((_, idx) => idx !== i)) }}>Quitar</button>
             </div>
           ))}
           <div>
-            <button type="button" className="btn ghost small" onClick={() => setExtras([...extras, { percent: '', justification: '' }])}>
+            <button type="button" className="btn ghost small" onClick={() => { setPreview(null); setExtras([...extras, { percent: '', justification: '' }]) }}>
               Agregar extra
             </button>
           </div>

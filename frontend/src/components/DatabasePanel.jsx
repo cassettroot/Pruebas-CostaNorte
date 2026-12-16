@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, apiDownload, apiUpload } from '../api'
 import { clearCatalogsCache } from '../hooks/useCatalogs'
+import { useLiveRefresh } from '../hooks/useLiveRefresh'
 import '../database.css'
 
 function formatBytes(bytes) {
@@ -55,6 +56,8 @@ export default function DatabasePanel() {
   useEffect(() => {
     loadSummary()
   }, [loadSummary])
+
+  useLiveRefresh(loadSummary, { interval: 8000, enabled: !importing && !exporting })
 
   const handleExport = async (formatOverride, includeSystemOverride) => {
     const fmt = formatOverride ?? exportFormat

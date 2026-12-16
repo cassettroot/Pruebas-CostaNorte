@@ -49,6 +49,28 @@ class DatabaseBackupTest extends TestCase
         ]);
     }
 
+    protected function tearDown(): void
+    {
+        // Dejar proyecto_test limpio para las pruebas posteriores que usan RefreshDatabase.
+        $pdo = DB::connection()->getPdo();
+        $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+        try {
+            $tables = DB::select(
+                "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_TYPE = 'BASE TABLE'",
+                [DB::getDatabaseName()]
+            );
+            foreach ($tables as $t) {
+                if ($t->TABLE_NAME !== 'migrations') {
+                    $pdo->exec('TRUNCATE TABLE `' . str_replace('`', '``', $t->TABLE_NAME) . '`');
+                }
+            }
+        } finally {
+            $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+        }
+
+        parent::tearDown();
+    }
+
     public function test_solo_gestores_pueden_acceder_a_respaldos_de_base_de_datos(): void
     {
         $this->getJson('/api/gestor/database/summary')->assertUnauthorized();

@@ -1,3 +1,5 @@
+import { notifyLiveUpdate } from './hooks/useLiveRefresh'
+
 const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 const KEY = 'token'
 
@@ -31,6 +33,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 
   const data = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(data?.message ?? 'Ocurrió un error.', res.status, data?.errors)
+  if (method !== 'GET' && !path.endsWith('/quotes/preview')) notifyLiveUpdate(path)
   return data
 }
 
@@ -52,6 +55,7 @@ export async function apiUpload(path, formData) {
 
   const data = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(data?.message ?? 'Ocurrió un error.', res.status, data?.errors)
+  notifyLiveUpdate(path)
   return data
 }
 

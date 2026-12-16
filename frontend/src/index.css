@@ -34,6 +34,17 @@ a { color: var(--primary); }
 .topbar nav a:not(.btn) { text-decoration: none; color: var(--ink); font-weight: 500; }
 .topbar nav a.active { color: var(--primary); }
 .who { color: var(--muted); font-size: .9rem; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: .38rem;
+  font-size: .78rem; font-weight: 600; color: var(--ok);
+  background: #e6f5ec; border: 1px solid #bce0ca;
+  padding: .15rem .55rem; border-radius: 999px;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+  animation: livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 .page { max-width: 62rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem; }
 .note, .empty { color: var(--muted); }
